@@ -115,13 +115,16 @@ with tab1:
         customer_intent = "🚨 WILLING TO CHANGE" if prob > 0.50 else "✅ STAYING"
         status_tier = "🚨 CRITICAL RISK" if prob > 0.70 else "⚠️ ELEVATED RISK" if prob > 0.35 else "✅ HEALTHY"
         
+        # FIX: Using markdown blocks instead of st.metric to prevent text cutting off like in image_d50df4.jpg
         m_col1, m_col2, m_col3 = st.columns(3)
         with m_col1:
-            st.metric("Predicted Customer Intent", customer_intent)
+            st.markdown(f"**Predicted Intent:**\n### {customer_intent}")
         with m_col2:
-            st.metric("Risk Probability", f"{prob:.1%}")
+            st.markdown(f"**Risk Probability:**\n### {prob:.1%}")
         with m_col3:
-            st.metric("Account Status Tier", status_tier)
+            st.markdown(f"**Status Tier:**\n### {status_tier}")
+            
+        st.markdown("---")
             
         fig_gauge = go.Figure(go.Indicator(
             mode = "gauge+number",
