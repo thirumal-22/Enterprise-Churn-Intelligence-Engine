@@ -20,6 +20,20 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # 6. Copy the rest of the application files into the workspace
 COPY . .
 
+# ... (previous lines stay exactly the same)
+
+# 6. Copy the rest of the application files into the workspace
+COPY . .
+
+# ---> ADD THIS LINE HERE <---
+# Train the model during the build phase so the artifact is baked in
+RUN python src/train.py
+
+# 7. Expose the default networking port Streamlit communicates through
+EXPOSE 8501
+
+# ... (rest of the file stays the same)
+
 # 7. Expose the default networking port Streamlit communicates through
 EXPOSE 8501
 
